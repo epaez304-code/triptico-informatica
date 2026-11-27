@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tríptico Digital - Ingeniería de Software</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131b2e;
+            --primary: #3b82f6;
+            --accent: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #05070c;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Contenedor que simula la vista de teléfono */
+        .mobile-viewport {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-dark));
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        /* Decoración de fondo estilo código/malla */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Encabezado Institucional */
+        .header-info {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            padding-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            margin-bottom: 0.6rem;
+        }
+
+        .uni-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* Sección Central: Título y Botón Llamativo */
+        .hero-center {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .title-group h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-group p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding: 0 0.5rem;
+        }
+
+        /* Botón Principal Llamativo */
+        .btn-start {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 1.1rem 2.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .btn-start:active {
+            transform: scale(0.95);
+        }
+
+        .btn-start svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-start:hover svg {
+            transform: translateX(4px);
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 16px rgba(6, 182, 212, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+            }
+        }
+
+        /* Tarjeta de Integrantes */
+        .team-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(19, 27, 46, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1rem;
+        }
+
+        .team-card h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .member {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.45rem 0.6rem;
+            border-radius: 8px;
+            border-left: 2px solid var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-viewport">
+        <div class="grid-bg"></div>
+
+        <header class="header-info">
+            <span class="badge">Ingeniería de Software</span>
+            <p class="uni-name">Universidad Politécnica Territorial de Puerto Cabello<br>PNF en Informática</p>
+        </header>
+
+        <main class="hero-center">
+            <div class="title-group">
+                <h1>Proceso de Desarrollo de Software</h1>
+                <p>Explora nuestra guía interactiva diseñada como tríptico digital.</p>
+            </div>
+
+            <a href="triptico.html" class="btn-start">
+                <span>Abrir Tríptico</span>
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </a>
+        </main>
+
+        <footer class="team-card">
+            <h3>Integrantes del Equipo</h3>
+            <div class="team-grid">
+                <div class="member">1. Eduardo Páez</div>
+                <div class="member">2. Wisor Sanchez</div>
+                <div class="member">3. Iris Palencia</div>
+                <div class="member">4. José Puentes</div>
+				<div class="member">4. Abdon Silva</div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tríptico Digital - Unidad 3</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --page-bg: #111827;
+            --slot-bg: rgba(255, 255, 255, 0.03);
+            --slot-border: rgba(148, 163, 184, 0.25);
+            --primary: #3b82f6;
+            --accent: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #05070c;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .mobile-viewport {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background: var(--bg-dark);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 1.2rem;
+            background: rgba(19, 27, 46, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 20;
+        }
+
+        .back-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .page-indicator {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: rgba(59, 130, 246, 0.18);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .notebook-stage {
+            position: relative;
+            flex: 1;
+            perspective: 1400px;
+            overflow: hidden;
+            padding: 0.8rem;
+        }
+
+        .notebook-page {
+            position: absolute;
+            inset: 0.8rem;
+            background: linear-gradient(180deg, #151e32 0%, var(--page-bg) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+            transform-origin: left center;
+            backface-visibility: hidden;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .page-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.1rem 1rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .page-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .page-scroll::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.35);
+            border-radius: 10px;
+        }
+
+        .notebook-page.flipped {
+            transform: rotateY(-105deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .notebook-page.upcoming {
+            transform: rotateY(0deg) scale(0.97);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .notebook-page.active {
+            transform: rotateY(0deg) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.5rem;
+        }
+
+        .page-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .scroll-hint {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .topic-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-bottom: 0.6rem;
+        }
+
+        .topic-block + .topic-block {
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+            padding-top: 1.15rem;
+        }
+
+        .slot-box {
+            background: var(--slot-bg);
+            border: 1.5px dashed var(--slot-border);
+            border-radius: 12px;
+            padding: 0.8rem;
+        }
+
+        .slot-label {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle-slot h2 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            min-height: 1.4rem;
+        }
+
+        .paragraph-slot p {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+            min-height: 4.5rem;
+            white-space: pre-line;
+        }
+
+        .image-slot .img-frame {
+            width: 100%;
+            min-height: 155px;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .bottom-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.8rem;
+            padding: 0.85rem 1.2rem 1.1rem;
+            background: rgba(19, 27, 46, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 20;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-viewport">
+        <div class="top-bar">
+            <a href="index.html" class="back-link">← Inicio</a>
+            <span class="page-indicator" id="pageIndicator">Página 1 de 5</span>
+        </div>
+
+        <main class="notebook-stage" id="notebookStage">
+            <section class="notebook-page active" data-page="1">
+                <div class="page-scroll">
+                    <div class="page-header">
+                        <span class="page-tag">Página 1</span>
+                        <span class="scroll-hint">Desliza ↓</span>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <h2>Fundamentos del enfoque orientado a objetos y sus características</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <p>El enfoque orientado a objetos (POO) organiza un sistema de software imitando entidades del mundo real o del dominio del problema como objetos, cada uno con su propio estado (atributos), comportamiento (métodos) e identidad única, agrupados mediante plantillas llamadas clases. En lugar de separar datos y funciones como en la programación tradicional, el objeto encapsula ambos y colabora con otros objetos enviando y recibiendo mensajes. Sus cuatro características fundamentales son:
+
+								Abstracción: Representar las propiedades y acciones relevantes de un objeto según el contexto del sistema, ignorando detalles internos que no aportan valor en ese nivel.
+
+								Encapsulamiento: Reunir datos y operaciones dentro de una clase y restringir el acceso directo a su estado interno (mediante modificadores de acceso y métodos públicos), evitando alteraciones accidentales o inconsistentes.
+
+								Herencia: Crear nuevas clases (subclases o hijas) a partir de clases existentes (superclases o padres), heredando atributos y comportamientos para reutilizar código y especializar funcionalidades.
+
+								Polimorfismo: Permitir que diferentes clases respondan a un mismo mensaje o interfaz con su propia implementación específica, facilitando sistemas extensibles y fáciles de mantener.</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <div class="img-frame">
+                                <img src="img/punto1.png" alt="Punto 1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 2: Puntos 2 y 3 -->
+            <section class="notebook-page upcoming" data-page="2">
+                <div class="page-scroll">
+                    <div class="page-header">
+                        <span class="page-tag">Página 2 · Componentes y Docs</span>
+                        <span class="scroll-hint">Desliza ↓</span>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 2</span>
+                            <h2>[Desarrollo de componentes: tipos, características y estándares]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 2</span>
+                            <p>[Escribe aquí el contenido del Punto 2]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto2.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto2.png" alt="Punto 2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 3</span>
+                            <h2>[Documentación y Artefactos]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 3</span>
+                            <p>[Escribe aquí el contenido del Punto 3]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto3.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto3.png" alt="Punto 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 3: Puntos 4 y 5 -->
+            <section class="notebook-page upcoming" data-page="3">
+                <div class="page-scroll">
+                    <div class="page-header">
+                        <span class="page-tag">Página 3 · Metodologías</span>
+                        <span class="scroll-hint">Desliza ↓</span>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 4</span>
+                            <h2>[Proceso Unificado de Desarrollo (UP): Fases y disciplinas]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 4</span>
+                            <p>[Escribe aquí el contenido del Punto 4]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto4.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto4.png" alt="Punto 4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 5</span>
+                            <h2>[Introducción a los procesos ágiles de desarrollo]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 5</span>
+                            <p>[Escribe aquí el contenido del Punto 5]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto5.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto5.png" alt="Punto 5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 4: Punto 6 -->
+            <section class="notebook-page upcoming" data-page="4">
+                <div class="page-scroll">
+                    <div class="page-header">
+                        <span class="page-tag">Página 4 · Modelado UML</span>
+                        <span class="scroll-hint">Desliza ↓</span>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 6</span>
+                            <h2>[Elementos para interpretar UML: diagramas, símbolos y notación]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 6</span>
+                            <p>[Escribe aquí el contenido del Punto 6]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto6.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto6.png" alt="Punto 6">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 5: Punto 7 -->
+            <section class="notebook-page upcoming" data-page="5">
+                <div class="page-scroll">
+                    <div class="page-header">
+                        <span class="page-tag">Página 5 · Herramientas CASE</span>
+                        <span class="scroll-hint">Desliza ↓</span>
+                    </div>
+
+                    <div class="topic-block">
+                        <div class="slot-box subtitle-slot">
+                            <span class="slot-label">Subtítulo · Punto 7</span>
+                            <h2>[Uso de Herramientas CASE en el modelado]</h2>
+                        </div>
+                        <div class="slot-box paragraph-slot">
+                            <span class="slot-label">Párrafo · Punto 7</span>
+                            <p>[Escribe aquí el contenido del Punto 7]</p>
+                        </div>
+                        <div class="slot-box image-slot">
+                            <span class="slot-label">Imagen: /img/punto7.png</span>
+                            <div class="img-frame">
+                                <img src="/img/punto7.png" alt="Punto 7">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="bottom-controls">
+            <button class="nav-btn btn-prev" id="prevBtn" disabled>← Anterior</button>
+            <button class="nav-btn btn-next" id="nextBtn">Siguiente hoja →</button>
+        </div>
+    </div>
+
+    <script>
+        const pages = Array.from(document.querySelectorAll('.notebook-page'));
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicator = document.getElementById('pageIndicator');
+
+        let currentIndex = 0;
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.remove('active', 'flipped', 'upcoming');
+                page.style.zIndex = pages.length - Math.abs(index - currentIndex);
+
+                if (index < currentIndex) {
+                    page.classList.add('flipped');
+                } else if (index === currentIndex) {
+                    page.classList.add('active');
+                    page.style.zIndex = 10;
+                } else {
+                    page.classList.add('upcoming');
+                }
+            });
+
+            indicator.textContent = `Página ${currentIndex + 1} de ${pages.length}`;
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === pages.length - 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < pages.length - 1) {
+                currentIndex++;
+                updatePages();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updatePages();
+            }
+        });
+
+        updatePages();
+    </script>
+</body>
+</html>
