@@ -2,277 +2,26 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tríptico Digital - Unidad 3</title>
-    <style>
-        :root {
-            --bg-dark: #0b0f19;
-            --page-bg: #111827;
-            --slot-bg: rgba(255, 255, 255, 0.03);
-            --slot-border: rgba(148, 163, 184, 0.25);
-            --primary: #3b82f6;
-            --accent: #06b6d4;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: #05070c;
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
-        }
-
-		.mobile-viewport {
-            width: 100%;
-            min-height: 100dvh;
-            max-width: 640px;
-            margin: 0 auto;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: clamp(1.2rem, 3.5vh, 2.5rem);
-            padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 4.5vw, 2rem);
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.9rem 1.2rem;
-            background: rgba(19, 27, 46, 0.95);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 20;
-        }
-
-        .back-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .page-indicator {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-main);
-            background: rgba(59, 130, 246, 0.18);
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            border: 1px solid rgba(59, 130, 246, 0.35);
-        }
-
-        .notebook-stage {
-            position: relative;
-            flex: 1;
-            perspective: 1400px;
-            overflow: hidden;
-            padding: 0.8rem;
-        }
-
-        .notebook-page {
-            position: absolute;
-            inset: 0.8rem;
-            background: linear-gradient(180deg, #151e32 0%, var(--page-bg) 100%);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-left: 5px solid var(--accent);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
-            transform-origin: left center;
-            backface-visibility: hidden;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .page-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1.1rem 1rem 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .page-scroll::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .page-scroll::-webkit-scrollbar-thumb {
-            background: rgba(6, 182, 212, 0.35);
-            border-radius: 10px;
-        }
-
-        .notebook-page.flipped {
-            transform: rotateY(-105deg);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .notebook-page.upcoming {
-            transform: rotateY(0deg) scale(0.97);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .notebook-page.active {
-            transform: rotateY(0deg) scale(1);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 0.5rem;
-        }
-
-        .page-tag {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .scroll-hint {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-        }
-
-        .topic-block {
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            padding-bottom: 0.6rem;
-        }
-
-        .topic-block + .topic-block {
-            border-top: 1px solid rgba(148, 163, 184, 0.16);
-            padding-top: 1.15rem;
-        }
-
-        .slot-box {
-            background: var(--slot-bg);
-            border: 1.5px dashed var(--slot-border);
-            border-radius: 12px;
-            padding: 0.8rem;
-        }
-
-        .slot-label {
-            display: block;
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-
-        .subtitle-slot h2 {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: #ffffff;
-            min-height: 1.4rem;
-        }
-
-        .paragraph-slot p {
-            font-size: 0.88rem;
-            line-height: 1.5;
-            color: #cbd5e1;
-            min-height: 4.5rem;
-            white-space: pre-line;
-        }
-
-        .image-slot .img-frame {
-            width: 100%;
-            min-height: 155px;
-            border-radius: 10px;
-            background: rgba(2, 6, 23, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .image-slot img {
-            width: 100%;
-            height: auto;
-            max-height: 240px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .bottom-controls {
-            display: flex;
-            justify-content: space-between;
-            gap: 0.8rem;
-            padding: 0.85rem 1.2rem 1.1rem;
-            background: rgba(19, 27, 46, 0.95);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 20;
-        }
-
-        .nav-btn {
-            flex: 1;
-            padding: 0.8rem 1rem;
-            border-radius: 12px;
-            border: none;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.2s ease;
-        }
-
-        .nav-btn:active {
-            transform: scale(0.97);
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        .btn-prev {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-        }
-
-        .btn-next {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #ffffff;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tríptico Digital</title>
+	<link rel="stylesheet" href="styles/triptico.css">
 </head>
 <body>
 
     <div class="mobile-viewport">
         <div class="top-bar">
             <a href="index.html" class="back-link">← Inicio</a>
+            <span class="swipe-hint">Desliza ← →</span>
             <span class="page-indicator" id="pageIndicator">Página 1 de 5</span>
         </div>
 
         <main class="notebook-stage" id="notebookStage">
+            <!-- PÁGINA 1: Punto 1 -->
             <section class="notebook-page active" data-page="1">
                 <div class="page-scroll">
                     <div class="page-header">
                         <span class="page-tag">Página 1</span>
-                        <span class="scroll-hint">Desliza ↓</span>
+                        <span class="scroll-hint">Desliza ↓ para leer</span>
                     </div>
 
                     <div class="topic-block">
@@ -286,13 +35,18 @@
 
 								Encapsulamiento: Reunir datos y operaciones dentro de una clase y restringir el acceso directo a su estado interno (mediante modificadores de acceso y métodos públicos), evitando alteraciones accidentales o inconsistentes.
 
-								Herencia: Crear nuevas clases (subclases o hijas) a partir de clases existentes (superclases o padres), heredando atributos y comportamientos para reutilizar código y especializar funcionalidades.
+								erencia: Crear nuevas clases (subclases o hijas) a partir de clases existentes (superclases o padres), heredando atributos y comportamientos para reutilizar código y especializar funcionalidades.
 
 								Polimorfismo: Permitir que diferentes clases respondan a un mismo mensaje o interfaz con su propia implementación específica, facilitando sistemas extensibles y fáciles de mantener.</p>
                         </div>
                         <div class="slot-box image-slot">
                             <div class="img-frame">
                                 <img src="img/punto1.png" alt="Punto 1">
+                            </div>
+                        </div>
+						<div class="slot-box image-slot">
+                            <div class="img-frame">
+                                <img src="img/segundopunto1.png" alt="segundo Punto 1">
                             </div>
                         </div>
                     </div>
@@ -303,40 +57,42 @@
             <section class="notebook-page upcoming" data-page="2">
                 <div class="page-scroll">
                     <div class="page-header">
-                        <span class="page-tag">Página 2 · Componentes y Docs</span>
-                        <span class="scroll-hint">Desliza ↓</span>
+                        <span class="page-tag">Página 2</span>
+                        <span class="scroll-hint">Desliza ↓ para leer</span>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 2</span>
-                            <h2>[Desarrollo de componentes: tipos, características y estándares]</h2>
+                            <h2>Desarrollo de componentes: tipos, características y estándares</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 2</span>
-                            <p>[Escribe aquí el contenido del Punto 2]</p>
+                            <p>El desarrollo basado en componentes (CBD) consiste en diseñar, construir y ensamblar sistemas de software a partir de componentes autónomos y reutilizables que ofrecen servicios claros a través de interfaces definidas. En lugar de programar todo desde cero cada vez, el equipo integra piezas probadas, lo que acelera las entregas, reduce errores y facilita las actualizaciones por partes.
+
+								Tipos: Componentes de presentación o interfaz de usuario (botones, formularios, paneles reutilizables), componentes de lógica de negocio (reglas de ventas, inventario o validaciones), componentes de persistencia/acceso a datos y componentes de integración o servicios externos.
+
+								Características: Alta cohesión interna (cada componente cumple una responsabilidad clara), bajo acoplamiento (depende lo menos posible de la implementación interna de otros), interfaces explícitas, reemplazabilidad y capacidad de reutilización en distintos módulos o proyectos.
+
+								Estándares: Normas, especificaciones y convenciones que aseguran que componentes creados en distintos momentos o tecnologías puedan comunicarse sin fricción, como la notación de componentes en UML, contratos de API/servicios, estructuras modulares y estándares de calidad y documentación.</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto2.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto2.png" alt="Punto 2">
+                                <img src="img/punto2.png" alt="Punto 2">
                             </div>
                         </div>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 3</span>
-                            <h2>[Documentación y Artefactos]</h2>
+                            <h2>Documentación y Artefactos</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 3</span>
-                            <p>[Escribe aquí el contenido del Punto 3]</p>
+                            <p>En el desarrollo basado en componentes, los artefactos abarcan todo el ciclo de vida de cada pieza reutilizable, desde su concepción hasta su despliegue. No se limitan al código fuente: incluyen modelos arquitectónicos (como diagramas UML o esquemas de flujo de datos), contratos de interfaz (donde se fijan entradas, salidas, tipos de datos y reglas de uso), scripts de configuración, casos de prueba automatizados y binarios o paquetes versionados listos para ensamblarse. Al tratar cada componente como una unidad autosuficiente con sus propios artefactos, resulta mucho más sencillo validar su comportamiento de forma aislada antes de integrarlo en el sistema completo o llevarlo a otro proyecto.
+
+								La documentación actúa como el puente práctico entre quien crea un componente y quien lo consume o evoluciona más adelante. Una buena documentación detalla el propósito del componente, ejemplos reales de integración, limitaciones conocidas, requisitos de entorno o dependencias, políticas de manejo de errores y el historial de versiones (indicando qué cambia entre una versión y otra). Sin este respaldo claro y actualizado, los componentes pierden valor para la reutilización, ya que se vuelve riesgoso o lento entender cómo encajan dentro de una arquitectura mayor.</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto3.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto3.png" alt="Punto 3">
+                                <img src="img/punto3.png" alt="Punto 3">
                             </div>
                         </div>
                     </div>
@@ -347,40 +103,60 @@
             <section class="notebook-page upcoming" data-page="3">
                 <div class="page-scroll">
                     <div class="page-header">
-                        <span class="page-tag">Página 3 · Metodologías</span>
-                        <span class="scroll-hint">Desliza ↓</span>
+                        <span class="page-tag">Página 3</span>
+                        <span class="scroll-hint">Desliza ↓ para leer</span>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 4</span>
-                            <h2>[Proceso Unificado de Desarrollo (UP): Fases y disciplinas]</h2>
+                            <h2>Proceso Unificado de Desarrollo (UP): Fases y disciplinas</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 4</span>
-                            <p>[Escribe aquí el contenido del Punto 4]</p>
+                            <p>El Proceso Unificado de Desarrollo (UP, y su variante más conocida RUP) es un marco de ingeniería de software iterativo e incremental, guiado por casos de uso (lo que el usuario necesita hacer con el sistema) y centrado en la arquitectura (la estructura base que sostiene el crecimiento y calidad del producto). Su organización combina dos dimensiones:
+
+								Fases (orientadas al avance del proyecto y sus hitos de control):
+
+								Inicio: Establecer el propósito del sistema, su alcance general, estimaciones preliminares y viabilidad técnica y económica.
+
+								Elaboración: Profundizar en los requisitos críticos, analizar riesgos principales y definir y validar una arquitectura estable.
+
+								Construcción: Implementar de forma iterativa las funcionalidades, integrar módulos y ejecutar pruebas continuas hasta lograr una versión completa y funcional.
+
+								Transición: Realizar pruebas finales en entorno real, desplegar el sistema, migrar datos si aplica y capacitar a usuarios y operadores para su puesta en marcha.
+
+								Disciplinas (conjuntos de actividades técnicas y de soporte que se repiten en distintas proporciones a lo largo de las fases): Modelado del negocio, requisitos, análisis y diseño, implementación, pruebas y despliegue, complementadas con gestión de proyecto, gestión de configuración y cambios, y gestión del entorno.</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto4.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto4.png" alt="Punto 4">
+                                <img src="img/punto4.png" alt="Punto 4">
                             </div>
                         </div>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 5</span>
-                            <h2>[Introducción a los procesos ágiles de desarrollo]</h2>
+                            <h2>Introducción a los procesos ágiles de desarrollo</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 5</span>
-                            <p>[Escribe aquí el contenido del Punto 5]</p>
+                            <p>Los procesos ágiles de desarrollo nacieron como respuesta a la rigidez de los modelos tradicionales, donde se intentaba definir cada detalle desde el inicio y los cambios tardíos resultaban costosos o lentos. En lugar de avanzar en fases largas y cerradas, la agilidad propone trabajar de forma iterativa e incremental, entregando partes funcionales del software en ciclos cortos (como sprints o iteraciones) para validar lo construido con frecuencia y adaptarse a lo que el usuario o el negocio realmente necesita.
+
+								Más que un conjunto rígido de reglas, el enfoque ágil prioriza la colaboración constante entre quienes desarrollan y quienes usan o solicitan el producto, la comunicación directa, la simplicidad y la mejora continua del equipo. Al combinar iteraciones cortas con retroalimentación temprana, permite detectar desvíos a tiempo, reducir riesgos técnicos y responder con rapidez a cambios de prioridades sin perder calidad ni orden.
+								
+								Los principales procesos agiles son los siguientes:
+								
+								1) Scrum: trabaja en ciclos cortos y fijos (sprints) con roles y reuniones definidas para entregar avances funcionales periódicos.
+								
+								2) Kanban: organiza las tareas en un tablero visual y limita el trabajo en curso para mantener un flujo continuo sin cuellos de botella.
+								
+								3) Extreme Programming (XP): prioriza la calidad del código mediante pruebas frecuentes, integración continua, refactorización y trabajo en pareja.
+								
+								4) Lean: busca entregar valor rápido eliminando pasos innecesarios o tareas que no aportan al producto.
+								
+								5) Crystal: adapta el nivel de reglas y formalidad al tamaño del equipo y al tipo de proyecto.</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto5.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto5.png" alt="Punto 5">
+                                <img src="img/punto5.png" alt="Punto 5">
                             </div>
                         </div>
                     </div>
@@ -391,50 +167,58 @@
             <section class="notebook-page upcoming" data-page="4">
                 <div class="page-scroll">
                     <div class="page-header">
-                        <span class="page-tag">Página 4 · Modelado UML</span>
-                        <span class="scroll-hint">Desliza ↓</span>
+                        <span class="page-tag">Página 4</span>
+                        <span class="scroll-hint">Desliza ↓ para leer</span>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 6</span>
-                            <h2>[Elementos para interpretar UML: diagramas, símbolos y notación]</h2>
+                            <h2>Elementos para interpretar UML: diagramas, símbolos y notación</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 6</span>
-                            <p>[Escribe aquí el contenido del Punto 6]</p>
+                            <p>El Lenguaje Unificado de Modelado (UML) es un lenguaje gráfico estandarizado para visualizar, especificar, construir y documentar los distintos aspectos de un sistema de software antes de escribir código complejo o para comunicar la arquitectura a otros desarrolladores. Al ofrecer distintas vistas complementarias, evita ambigüedades y permite detectar errores de lógica o diseño a tiempo.
+
+								Tipos de diagramas: Se agrupan en diagramas estructurales que describen los componentes estáticos del sistema y sus relaciones, como el diagrama de clases, de objetos, de componentes o de despliegue y diagramas de comportamiento que muestran el flujo dinámico, las interacciones y los cambios de estado en el tiempo, como el diagrama de casos de uso, de secuencia, de actividades o de estados.
+
+								Símbolos y notación: Cada elemento visual tiene una regla precisa: por ejemplo, en clases se usan rectángulos divididos en compartimientos (nombre, atributos y operaciones); en casos de uso, figuras de actor y óvalos conectados por líneas; y en relaciones se distinguen líneas continuas o punteadas, flechas abiertas o cerradas y rombos vacíos o rellenos para representar asociación, dependencia, generalización (herencia), agregación o composición.</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto6.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto6.png" alt="Punto 6">
+                                <img src="img/punto6.png" alt="Punto 6">
+                            </div>
+                        </div>
+						<div class="slot-box image-slot">
+                            <div class="img-frame">
+                                <img src="img/segundopunto6.jpg" alt="segundo Punto 6">
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- PÁGINA 5: Punto 7 -->
             <section class="notebook-page upcoming" data-page="5">
                 <div class="page-scroll">
                     <div class="page-header">
-                        <span class="page-tag">Página 5 · Herramientas CASE</span>
-                        <span class="scroll-hint">Desliza ↓</span>
+                        <span class="page-tag">Página 5</span>
+                        <span class="scroll-hint">Desliza ↓ para leer</span>
                     </div>
 
                     <div class="topic-block">
                         <div class="slot-box subtitle-slot">
-                            <span class="slot-label">Subtítulo · Punto 7</span>
-                            <h2>[Uso de Herramientas CASE en el modelado]</h2>
+                            <h2>Uso de Herramientas CASE en el modelado</h2>
                         </div>
                         <div class="slot-box paragraph-slot">
-                            <span class="slot-label">Párrafo · Punto 7</span>
-                            <p>[Escribe aquí el contenido del Punto 7]</p>
+                            <p>Las herramientas CASE (Computer-Aided Software Engineering) en el modelado son aplicaciones especializadas que ayudan a planificar, analizar y diseñar sistemas de software mediante diagramas estandarizados (como UML o modelos entidad-relación), verificando que la estructura del proyecto sea coherente antes de pasar a la programación. Al centralizar requisitos, relaciones entre módulos y reglas del negocio en un mismo entorno, permiten detectar fallos tempranos de diseño, reducir el trabajo repetitivo y mantener actualizada la documentación técnica del equipo.
+
+								Según la etapa del ciclo de vida del software que cubren, estas herramientas se dividen principalmente en dos categorías: las Upper CASE, enfocadas en las fases iniciales de planificación, análisis y diseño arquitectónico, y las Lower CASE, orientadas a las etapas técnicas posteriores como la generación de código, pruebas, depuración y mantenimiento. Cuando una plataforma integra ambas fases de principio a fin, suele denominarse I-CASE (Integrated CASE).
+
+								1) Upper CASE (CASE superior): Se utilizan en las primeras etapas del desarrollo (planificación, levantamiento de requisitos, análisis y diseño de alto nivel). Permiten crear diagramas UML, modelos de procesos, esquemas de bases de datos y prototipos de interfaz para definir qué debe hacer el sistema y cómo se estructurará antes de escribir código (por ejemplo, StarUML, Enterprise Architect o Lucidchart).
+								
+								2) Lower CASE (CASE inferior): Se emplean en las fases finales y de construcción del software (implementación, pruebas, despliegue y mantenimiento). Automatizan tareas técnicas como la generación de código fuente o scripts SQL a partir de modelos, la ejecución de pruebas, el control de versiones y la depuración del sistema (por ejemplo, generadores de código, entornos integrados y herramientas de testing automatizado).</p>
                         </div>
                         <div class="slot-box image-slot">
-                            <span class="slot-label">Imagen: /img/punto7.png</span>
                             <div class="img-frame">
-                                <img src="/img/punto7.png" alt="Punto 7">
+                                <img src="img/punto7.png" alt="Punto 7">
                             </div>
                         </div>
                     </div>
@@ -442,21 +226,27 @@
             </section>
         </main>
 
-        <div class="bottom-controls">
-            <button class="nav-btn btn-prev" id="prevBtn" disabled>← Anterior</button>
-            <button class="nav-btn btn-next" id="nextBtn">Siguiente hoja →</button>
+        <div class="dots-bar" id="dotsBar" aria-hidden="true">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
         </div>
     </div>
 
     <script>
+        const stage = document.getElementById('notebookStage');
         const pages = Array.from(document.querySelectorAll('.notebook-page'));
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
+        const dots = Array.from(document.querySelectorAll('.dot'));
         const indicator = document.getElementById('pageIndicator');
 
         let currentIndex = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isSwiping = false;
 
-        function updatePages() {
+        function updatePages(resetScroll = true) {
             pages.forEach((page, index) => {
                 page.classList.remove('active', 'flipped', 'upcoming');
                 page.style.zIndex = pages.length - Math.abs(index - currentIndex);
@@ -466,31 +256,67 @@
                 } else if (index === currentIndex) {
                     page.classList.add('active');
                     page.style.zIndex = 10;
+                    if (resetScroll) {
+                        const scroller = page.querySelector('.page-scroll');
+                        if (scroller) scroller.scrollTop = 0;
+                    }
                 } else {
                     page.classList.add('upcoming');
                 }
             });
 
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+
             indicator.textContent = `Página ${currentIndex + 1} de ${pages.length}`;
-            prevBtn.disabled = currentIndex === 0;
-            nextBtn.disabled = currentIndex === pages.length - 1;
         }
 
-        nextBtn.addEventListener('click', () => {
+        function goNext() {
             if (currentIndex < pages.length - 1) {
                 currentIndex++;
-                updatePages();
+                updatePages(true);
             }
-        });
+        }
 
-        prevBtn.addEventListener('click', () => {
+        function goPrev() {
             if (currentIndex > 0) {
                 currentIndex--;
-                updatePages();
+                updatePages(true);
             }
+        }
+
+        stage.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            isSwiping = true;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+            if (!isSwiping || e.changedTouches.length !== 1) return;
+            isSwiping = false;
+
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+            // Solo cambia de página si el gesto es claramente horizontal (mínimo 45px)
+            if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+                if (deltaX < 0) {
+                    goNext();
+                } else {
+                    goPrev();
+                }
+            }
+        }, { passive: true });
+
+        // Soporte opcional con flechas del teclado en PC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') goNext();
+            if (e.key === 'ArrowLeft') goPrev();
         });
 
-        updatePages();
+        updatePages(false);
     </script>
 </body>
 </html>
