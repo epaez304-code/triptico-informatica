@@ -1,0 +1,148 @@
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+		}
+
+		body {
+			min-height: 100dvh;
+			background: #020617;
+			color: #f8fafc;
+			display: flex;
+			justify-content: center;
+			padding: 1rem;
+		}
+
+		.app {
+			width: 100%;
+			max-width: 520px;
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		header {
+			background: #0f172a;
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 14px;
+			padding: 1rem;
+			text-align: center;
+		}
+
+		header h1 {
+			font-size: 1.25rem;
+			color: #38bdf8;
+			margin-bottom: 0.25rem;
+		}
+
+		header p {
+			font-size: 0.88rem;
+			color: #94a3b8;
+		}
+
+		.question-card {
+			background: #0f172a;
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 14px;
+			padding: 1rem;
+			display: flex;
+			flex-direction: column;
+			gap: 0.65rem;
+		}
+
+		.question-title {
+			font-size: 0.98rem;
+			font-weight: 700;
+			color: #f1f5f9;
+			line-height: 1.35;
+		}
+
+		.option {
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			background: #1e293b;
+			border: 1px solid transparent;
+			border-radius: 10px;
+			padding: 0.7rem 0.8rem;
+			cursor: pointer;
+			font-size: 0.9rem;
+			color: #e2e8f0;
+		}
+
+		.option input {
+			accent-color: #0ea5e9;
+			flex-shrink: 0;
+		}
+
+		.option.correct {
+			background: rgba(16, 185, 129, 0.18);
+			border-color: #10b981;
+			color: #a7f3d0;
+		}
+
+		.option.wrong {
+			background: rgba(239, 68, 68, 0.18);
+			border-color: #ef4444;
+			color: #fecaca;
+		}
+
+		.result-box {
+			display: none;
+			background: #0f172a;
+			border: 1px solid #38bdf8;
+			border-radius: 14px;
+			padding: 1rem;
+			text-align: center;
+		}
+
+		.result-box.show {
+			display: block;
+		}
+
+		.result-score {
+			font-size: 1.35rem;
+			font-weight: 800;
+			color: #38bdf8;
+			margin-bottom: 0.25rem;
+		}
+
+		.result-msg {
+			font-size: 0.9rem;
+			color: #cbd5e1;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem;
+			padding-bottom: 1.5rem;
+		}
+
+		button, .back-link {
+			flex: 1 1 140px;
+			padding: 0.85rem 1rem;
+			border-radius: 12px;
+			border: none;
+			font-weight: 700;
+			font-size: 0.92rem;
+			text-align: center;
+			cursor: pointer;
+			text-decoration: none;
+		}
+
+		.btn-submit {
+			background: linear-gradient(135deg, #2563eb, #0ea5e9);
+			color: #ffffff;
+		}
+
+		.btn-reset {
+			background: #334155;
+			color: #f8fafc;
+		}
+
+		.back-link {
+			background: #1e293b;
+			color: #e2e8f0;
+		}

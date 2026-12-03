@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Cuestionario - Ingeniería del Software</title>
+	<link rel="stylesheet" href="styles/cuestionario.css">
+</head>
+<body>
+	<div class="app">
+		<header>
+			<h1>Cuestionario Rápido</h1>
+			<p>Elige una sola opción por pregunta y revisa tu resultado</p>
+		</header>
+
+		<form id="quizForm" style="display: flex; flex-direction: column; gap: 1rem;">
+			<div class="question-card" data-answer="b">
+				<div class="question-title">1. ¿Qué es un componente en el desarrollo de software?</div>
+				<label class="option"><input type="radio" name="q1" value="a"> Un archivo de texto sin funciones definidas</label>
+				<label class="option"><input type="radio" name="q1" value="b"> Una pieza modular y reutilizable con funciones e interfaz claras</label>
+				<label class="option"><input type="radio" name="q1" value="c"> Una computadora exclusiva para hacer pruebas</label>
+			</div>
+
+			<div class="question-card" data-answer="a">
+				<div class="question-title">2. ¿Para qué sirve la documentación de un componente?</div>
+				<label class="option"><input type="radio" name="q2" value="a"> Para explicar cómo usarlo, qué necesita y qué cambia entre versiones</label>
+				<label class="option"><input type="radio" name="q2" value="b"> Para borrar el código antiguo del proyecto</label>
+				<label class="option"><input type="radio" name="q2" value="c"> Para reemplazar las pruebas del sistema</label>
+			</div>
+
+			<div class="question-card" data-answer="c">
+				<div class="question-title">3. ¿Qué son los artefactos en un proyecto de software?</div>
+				<label class="option"><input type="radio" name="q3" value="a"> Únicamente los errores que ocurren al ejecutar la app</label>
+				<label class="option"><input type="radio" name="q3" value="b"> Solo los monitores y cables del equipo de trabajo</label>
+				<label class="option"><input type="radio" name="q3" value="c"> Los elementos creados durante el proceso, como diagramas, código o pruebas</label>
+			</div>
+
+			<div class="question-card" data-answer="b">
+				<div class="question-title">4. ¿Qué caracteriza a los procesos ágiles?</div>
+				<label class="option"><input type="radio" name="q4" value="a"> Esperar años sin mostrar avances hasta terminar todo</label>
+				<label class="option"><input type="radio" name="q4" value="b"> Trabajar en ciclos cortos, entregar avances frecuentes y adaptarse a cambios</label>
+				<label class="option"><input type="radio" name="q4" value="c"> Prohibir la comunicación entre el equipo y el usuario</label>
+			</div>
+
+			<div class="question-card" data-answer="a">
+				<div class="question-title">5. ¿Cuáles son dos metodologías o marcos ágiles conocidos?</div>
+				<label class="option"><input type="radio" name="q5" value="a"> Scrum y Kanban</label>
+				<label class="option"><input type="radio" name="q5" value="b"> Paint y Bloc de notas</label>
+				<label class="option"><input type="radio" name="q5" value="c"> BIOS y UEFI</label>
+			</div>
+
+			<div class="question-card" data-answer="c">
+				<div class="question-title">6. ¿Cuál es la diferencia entre Upper CASE y Lower CASE?</div>
+				<label class="option"><input type="radio" name="q6" value="a"> No tienen diferencia, hacen exactamente lo mismo</label>
+				<label class="option"><input type="radio" name="q6" value="b"> Upper CASE es para hardware y Lower CASE es para redes</label>
+				<label class="option"><input type="radio" name="q6" value="c"> Upper CASE cubre análisis y diseño inicial; Lower CASE cubre código, pruebas y mantenimiento</label>
+			</div>
+
+			<div class="result-box" id="resultBox">
+				<div class="result-score" id="scoreText"></div>
+				<div class="result-msg" id="msgText"></div>
+			</div>
+
+			<div class="actions">
+				<button type="submit" class="btn-submit">Calificar</button>
+				<button type="button" class="btn-reset" id="resetBtn">Reiniciar</button>
+				<a href="triptico.html" class="back-link">Volver al tríptico</a>
+			</div>
+		</form>
+	</div>
+	<script src="scripts/cuestionario.js"></script>
+</body>
+</html>
