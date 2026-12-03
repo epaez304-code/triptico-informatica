@@ -24,7 +24,6 @@
             overflow: hidden;
         }
 
-        /* Contenedor que simula la vista de teléfono */
 		.mobile-viewport {
             width: 100%;
             min-height: 100dvh;
@@ -38,7 +37,6 @@
             padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 4.5vw, 2rem);
         }
 
-        /* Decoración de fondo estilo código/malla */
         .grid-bg {
             position: absolute;
             inset: 0;
@@ -50,7 +48,6 @@
             z-index: 0;
         }
 
-        /* Encabezado Institucional */
         .header-info {
             position: relative;
             z-index: 1;
@@ -79,7 +76,6 @@
             line-height: 1.3;
         }
 
-        /* Sección Central: Título y Botón Llamativo */
         .hero-center {
             position: relative;
             z-index: 1;
@@ -106,7 +102,6 @@
             padding: 0 0.5rem;
         }
 
-        /* Botón Principal Llamativo */
         .btn-start {
             position: relative;
             display: inline-flex;
@@ -153,7 +148,6 @@
             }
         }
 
-        /* Tarjeta de Integrantes */
         .team-card {
             position: relative;
             z-index: 1;

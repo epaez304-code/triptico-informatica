@@ -52,7 +52,6 @@
                 </div>
             </section>
 
-            <!-- PÁGINA 2: Puntos 2 y 3 -->
             <section class="notebook-page upcoming" data-page="2">
                 <div class="page-scroll">
                     <div class="page-header">
@@ -98,7 +97,6 @@
                 </div>
             </section>
 
-            <!-- PÁGINA 3: Puntos 4 y 5 -->
             <section class="notebook-page upcoming" data-page="3">
                 <div class="page-scroll">
                     <div class="page-header">
@@ -162,7 +160,6 @@
                 </div>
             </section>
 
-            <!-- PÁGINA 4: Punto 6 -->
             <section class="notebook-page upcoming" data-page="4">
                 <div class="page-scroll">
                     <div class="page-header">
@@ -302,7 +299,6 @@
             const deltaX = e.changedTouches[0].clientX - touchStartX;
             const deltaY = e.changedTouches[0].clientY - touchStartY;
 
-            // Solo cambia de página si el gesto es claramente horizontal (mínimo 45px)
             if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
                 if (deltaX < 0) {
                     goNext();
@@ -312,7 +308,6 @@
             }
         }, { passive: true });
 
-        // Soporte opcional con flechas del teclado en PC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') goNext();
             if (e.key === 'ArrowLeft') goPrev();
